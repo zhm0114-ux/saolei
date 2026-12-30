@@ -3,12 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>扫雷</title>
+<title>扫雷 · 草坪版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <main class="container">
   <h1>扫雷</h1>
+  <p class="tagline">挖开草坪，别踩到雷</p>
 
   <div class="toolbar">
     <label>
@@ -28,7 +32,9 @@
       <button id="face" type="button" title="重新开始">🙂</button>
       <span class="led" id="timer">000</span>
     </div>
-    <div id="board" class="board" aria-label="扫雷棋盘"></div>
+    <div class="board-scroll">
+      <div id="board" class="board" aria-label="扫雷棋盘"></div>
+    </div>
   </div>
 
   <p class="help">
