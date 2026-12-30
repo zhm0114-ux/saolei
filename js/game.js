@@ -215,9 +215,10 @@ class Minesweeper {
   }
 }
 
-module.exports = { Minesweeper, STATE };
-
-// 支持 Node 直接 require，也支持浏览器 <script> 引入后挂到 window
+// 支持 Node require（CommonJS），也支持浏览器 <script> 引入后挂到 window
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { Minesweeper, STATE };
+}
 if (typeof window !== 'undefined') {
   window.Minesweeper = Minesweeper;
   window.MS_STATE = STATE;
