@@ -1,11 +1,24 @@
+/* ============================================================
+   扫雷 · 草坪主题
+   未翻开 = 凸起的草皮块；翻开后 = 凹陷的沙土
+   保留经典元素：LED 计数器、笑脸按钮、经典数字配色
+   ============================================================ */
+
 :root {
-  --bg: #2b2b2b;
-  --frame: #3c3c3c;
-  --cell: #555;
-  --cell-hover: #6a6a6a;
-  --revealed: #3a3a3a;
-  --border-dark: #1e1e1e;
-  --border-light: #777;
+  --sky: #dde8cf;        /* 页面背景：清晨草坪外的天色 */
+  --panel: #f5f1e4;      /* 面板底色 */
+  --tray: #e9e1c9;       /* 棋盘托盘 */
+  --ink: #35402f;        /* 主文字 */
+  --ink-soft: #6d7a63;   /* 次要文字 */
+  --grass-hi: #a8d47f;
+  --grass: #7fb75f;
+  --grass-lo: #5c9143;
+  --dirt: #e7dab6;
+  --dirt-lo: #c8b88d;
+  --danger: #d5473c;
+  --led-bg: #23261f;
+  --led-digit: #ff5a45;
+  --cell-size: 28px;
 }
 
 * { box-sizing: border-box; }
@@ -16,145 +29,254 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  background: var(--bg);
-  color: #eee;
+  background: var(--sky);
+  color: var(--ink);
   font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
-  padding: 24px 12px;
+  padding: 32px 12px;
 }
 
 .container {
-  background: var(--frame);
-  padding: 16px 20px 20px;
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+  background: var(--panel);
+  padding: 20px 22px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(53, 64, 47, .12);
+  box-shadow: 0 12px 32px rgba(53, 64, 47, .18);
 }
 
+/* ---------- 标题 ---------- */
+
 h1 {
-  margin: 0 0 12px;
-  font-size: 22px;
+  margin: 0;
+  font-family: "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif;
+  font-size: 34px;
+  font-weight: 400;
   text-align: center;
-  letter-spacing: 6px;
+  letter-spacing: 10px;
+  text-indent: 10px; /* 抵消最后一个字的字距，保持视觉居中 */
+  color: var(--ink);
 }
+
+.tagline {
+  margin: 4px 0 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ---------- 工具栏 ---------- */
 
 .toolbar {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   font-size: 14px;
 }
 
 .toolbar select,
 .toolbar button {
-  background: var(--cell);
-  color: #eee;
-  border: 1px solid var(--border-dark);
-  border-radius: 4px;
-  padding: 5px 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid rgba(53, 64, 47, .3);
+  border-radius: 8px;
+  padding: 6px 12px;
   cursor: pointer;
 }
 
-.toolbar button:hover { background: var(--cell-hover); }
+.toolbar select:hover,
+.toolbar button:hover {
+  background: #fbf8ee;
+}
+
+.toolbar button:active {
+  transform: translateY(1px);
+}
+
+/* ---------- 棋盘托盘 ---------- */
 
 .board-frame {
-  background: var(--frame);
-  border: 3px solid var(--border-dark);
-  border-radius: 6px;
-  padding: 6px;
+  background: var(--tray);
+  border: 1px solid rgba(53, 64, 47, .18);
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);
 }
 
 .statusbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
+/* LED 计数器：经典黑底红字 */
 .led {
-  background: #000;
-  color: #f33;
-  font-family: Consolas, monospace;
-  font-size: 20px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  padding: 2px 8px;
-  border-radius: 3px;
-  border: 2px inset var(--border-light);
-  min-width: 64px;
+  background: var(--led-bg);
+  color: var(--led-digit);
+  font-family: "VT323", Consolas, monospace;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 3px;
+  padding: 5px 10px 3px;
+  border-radius: 6px;
+  min-width: 66px;
   text-align: center;
+  text-shadow: 0 0 8px rgba(255, 90, 69, .45);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .55);
 }
 
 #face {
+  width: 44px;
+  height: 44px;
   font-size: 24px;
-  background: var(--cell);
-  border: 2px outset var(--border-light);
-  border-radius: 4px;
-  cursor: pointer;
   line-height: 1;
-  padding: 4px 8px;
+  padding: 0;
+  border: 1px solid rgba(53, 64, 47, .25);
+  border-radius: 50%;
+  cursor: pointer;
+  background: linear-gradient(180deg, #ffe38f, #f7c94b);
+  box-shadow: 0 2px 0 rgba(53, 64, 47, .25);
 }
-#face:active { border-style: inset; }
+
+#face:hover { filter: brightness(1.04); }
+#face:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ---------- 棋盘 ---------- */
+
+.board-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 
 .board {
   display: grid;
-  gap: 2px;
+  gap: 3px;
+  width: max-content;
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
 }
 
 .cell {
-  width: 28px;
-  height: 28px;
+  width: var(--cell-size);
+  height: var(--cell-size);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: Consolas, monospace;
   font-size: 15px;
-  font-weight: bold;
-  background: var(--cell);
-  border: 2px outset var(--border-light);
+  font-weight: 800;
+  border: none;
+  border-radius: 6px;
+  padding: 0;
   cursor: pointer;
-  border-radius: 2px;
+  /* 草皮块：微微凸起 */
+  background: linear-gradient(180deg, var(--grass-hi), var(--grass) 55%, var(--grass-lo));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .4),
+    inset 0 -2px 0 rgba(0, 0, 0, .14),
+    0 1px 1px rgba(43, 58, 34, .3);
 }
 
-.cell:hover:not(.revealed) { background: var(--cell-hover); }
+.cell:hover:not(.revealed) {
+  filter: brightness(1.07);
+}
 
+.cell:active:not(.revealed) {
+  filter: brightness(.95);
+}
+
+/* 翻开 = 凹陷的沙土 */
 .cell.revealed {
-  background: var(--revealed);
-  border: 1px solid var(--border-dark);
+  background: var(--dirt);
+  box-shadow: inset 0 1px 3px rgba(80, 68, 38, .3);
   cursor: default;
 }
 
 .cell.flagged::after { content: "🚩"; font-size: 14px; }
-.cell.question::after { content: "?"; color: #ffd166; }
+.cell.question::after { content: "?"; color: var(--ink); }
 
 .cell.mine-hit {
-  background: #b00;
-  border: 1px solid #700;
+  background: var(--danger);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .3);
 }
-.cell.mine-shown::after {
-  content: "💣";
-  font-size: 14px;
-}
-.cell.wrong-flag { background: #7a2020; }
+.cell.mine-shown::after { content: "💣"; font-size: 14px; }
+.cell.wrong-flag { background: #ddb3a5; }
 .cell.wrong-flag::after { content: "❌"; font-size: 13px; }
 
-/* 数字配色（经典风格） */
-.n1 { color: #6cb2ff; }
-.n2 { color: #7ee787; }
-.n3 { color: #ff7b72; }
-.n4 { color: #c297ff; }
-.n5 { color: #ffa657; }
-.n6 { color: #56d4dd; }
-.n7 { color: #f0f0f0; }
-.n8 { color: #b8b8b8; }
+/* 数字配色（经典色相，按沙土底色微调） */
+.n1 { color: #2b6cb8; }
+.n2 { color: #3c8c40; }
+.n3 { color: #cf4633; }
+.n4 { color: #7048b0; }
+.n5 { color: #a3542c; }
+.n6 { color: #2e8f8f; }
+.n7 { color: #3a4238; }
+.n8 { color: #8a8f84; }
+
+/* ---------- 说明 ---------- */
 
 .help {
   font-size: 12px;
-  color: #aaa;
+  color: var(--ink-soft);
   text-align: center;
-  margin: 12px 0 0;
-  line-height: 1.7;
+  margin: 14px 0 0;
+  line-height: 1.8;
+}
+
+/* ---------- 键盘焦点 ---------- */
+
+.toolbar select:focus-visible,
+.toolbar button:focus-visible,
+#face:focus-visible,
+.cell:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- 动效（尊重系统减少动态设置） ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .cell.revealed {
+    animation: pop .14s ease-out;
+  }
+  .cell.flagged {
+    animation: pop .14s ease-out;
+  }
+  .cell.mine-hit {
+    animation: hit .35s ease-out;
+  }
+  .toolbar button,
+  .toolbar select,
+  #face,
+  .cell {
+    transition: transform .1s ease, filter .1s ease, box-shadow .1s ease;
+  }
+}
+
+@keyframes pop {
+  from { transform: scale(.8); }
+  to   { transform: scale(1); }
+}
+
+@keyframes hit {
+  0%   { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 小屏 ---------- */
+
+@media (max-width: 640px) {
+  body { padding: 16px 8px; }
+  :root { --cell-size: 24px; }
+  .container { padding: 14px 12px 16px; }
+  h1 { font-size: 28px; letter-spacing: 6px; text-indent: 6px; }
+  .cell { font-size: 13px; border-radius: 5px; }
+  .led { font-size: 22px; min-width: 58px; }
+  #face { width: 38px; height: 38px; font-size: 20px; }
 }

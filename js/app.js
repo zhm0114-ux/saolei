@@ -42,7 +42,7 @@ function init() {
 
 function renderBoard() {
   boardEl.innerHTML = '';
-  boardEl.style.gridTemplateColumns = `repeat(${game.cols}, 28px)`;
+  boardEl.style.gridTemplateColumns = `repeat(${game.cols}, var(--cell-size))`;
   cellEls = [];
   for (let r = 0; r < game.rows; r++) {
     const rowEls = [];
